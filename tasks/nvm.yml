@@ -18,25 +18,42 @@
   become_method: ansible.builtin.sudo
   when: not nvm_stat.stat.exists
 
+- name: Check installed nvm version
+  ansible.builtin.shell: "source {{ nvm_dest }}/nvm.sh && nvm --version"
+  args:
+    executable: /bin/bash
+  become: true
+  become_user: "{{ nvm_user }}"
+  register: nvm_installed
+  changed_when: false
+  failed_when: false
+
+- name: Determine if nvm needs to be installed or updated
+  ansible.builtin.set_fact:
+    nvm_needs_install: "{{ nvm_installed.rc != 0 or nvm_installed.stdout | trim != nvm_version }}"
+
 - name: Download nvm install script
   ansible.builtin.get_url:
     dest: "{{ nvm_dest }}/install.sh"
     url: "https://raw.githubusercontent.com/nvm-sh/nvm/v{{ nvm_version }}/install.sh"
     mode: "0755"
     headers: "{{ nvm_github_auth_headers }}"
+    force: true
   become: true
   become_user: "{{ nvm_user }}"
   no_log: "{{ nvm_github_token | length > 0 }}"
+  when: nvm_needs_install
 
 - name: Run nvm install script
   ansible.builtin.shell: "bash {{ nvm_dest }}/install.sh"
   args:
     executable: /bin/bash
-    creates: "{{ nvm_dest }}/nvm.sh"
   become: true
   become_user: "{{ nvm_user }}"
   environment: "{{ {'NVM_DIR': nvm_dest} | combine(nvm_github_git_env) }}"
   no_log: "{{ nvm_github_token | length > 0 }}"
+  changed_when: true
+  when: nvm_needs_install
 
 - name: Fix permissions after download
   ansible.builtin.include_tasks: permission.yml
