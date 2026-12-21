@@ -6,17 +6,15 @@ argument_specs:
       nvm_dest:
         description: Configuration value for nvm dest
         type: str
-        default: '{{ nvm_working_path }}/.nvm'
         version_added: 1.0.0
       nvm_github_token:
-        description: GitHub token used for downloads to avoid rate limits
-        type: str
-        default: "{{ lookup('ansible.builtin.env', 'GITHUB_TOKEN') }}"
-        version_added: 1.3.0
+        description: Authentication token
+        type: raw
+        version_added: 1.0.0
+        no_log: true
       nvm_group:
-        description: 'Group name or ID (default: ''{{ nvm_user }}'')'
-        type: str
-        default: '{{ nvm_user }}'
+        description: Group name or ID
+        type: raw
         version_added: 1.0.0
       nvm_node_version:
         description: 'Version specification (default: ''24.16.0'')'
@@ -27,12 +25,10 @@ argument_specs:
         description: List of nvm npm pkgs items
         type: list
         default: []
-        elements: str
         version_added: 1.0.0
       nvm_user:
-        description: 'Username for authentication (default: ''{{ ansible_user }}'')'
-        type: str
-        default: '{{ ansible_user }}'
+        description: Username for authentication
+        type: raw
         version_added: 1.0.0
       nvm_version:
         description: 'Version specification (default: ''0.40.4'')'
@@ -40,8 +36,7 @@ argument_specs:
         default: 0.40.4
         version_added: 1.0.0
       nvm_working_path:
-        description: 'File or directory path (default: ''~{{ nvm_user }}'')'
+        description: File or directory path
         type: str
-        default: ~{{ nvm_user }}
         version_added: 1.0.0
 ...

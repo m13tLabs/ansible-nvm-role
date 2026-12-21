@@ -21,13 +21,14 @@ The following variables can be configured for this role:
 
 | Variable | Type | Required | Default | Description (abstract) |
 |----------|------|----------|---------|------------------------|
-| `nvm_dest` | `str` | No | `"{{ nvm_working_path }}/.nvm"` | Configuration value for nvm dest |
-| `nvm_group` | `str` | No | `"{{ nvm_user }}"` | Group name or ID (default: '{{ nvm_user }}') |
+| `nvm_dest` | `str` | No | N/A | Configuration value for nvm dest |
+| `nvm_github_token` 🔒 | `raw` | No | N/A | Authentication token |
+| `nvm_group` | `raw` | No | N/A | Group name or ID |
 | `nvm_node_version` | `str` | No | `"24.16.0"` | Version specification (default: '24.16.0') |
 | `nvm_npm_pkgs` | `list` | No | `[]` | List of nvm npm pkgs items |
-| `nvm_user` | `str` | No | `"{{ ansible_user }}"` | Username for authentication (default: '{{ ansible_user }}') |
+| `nvm_user` | `raw` | No | N/A | Username for authentication |
 | `nvm_version` | `str` | No | `"0.40.4"` | Version specification (default: '0.40.4') |
-| `nvm_working_path` | `str` | No | `"~{{ nvm_user }}"` | File or directory path (default: '~{{ nvm_user }}') |
+| `nvm_working_path` | `str` | No | N/A | File or directory path |
 
 ### `nvm_dest`<a id="variable-nvm_dest"></a>
 
@@ -37,7 +38,18 @@ Configuration value for nvm dest
 
 - **Type**: `str`
 - **Required**: No
-- **Default**: `"{{ nvm_working_path }}/.nvm"`
+
+
+
+### `nvm_github_token`<a id="variable-nvm_github_token"></a>
+
+[*⇑ Back to ToC ⇑*](#toc)
+
+Authentication token
+
+- **Type**: `raw`
+- **Required**: No
+- **Sensitive**: Yes (`no_log`, values are masked in logs)
 
 
 
@@ -45,11 +57,10 @@ Configuration value for nvm dest
 
 [*⇑ Back to ToC ⇑*](#toc)
 
-Group name or ID (default: '{{ nvm_user }}')
+Group name or ID
 
-- **Type**: `str`
+- **Type**: `raw`
 - **Required**: No
-- **Default**: `"{{ nvm_user }}"`
 
 
 
@@ -74,7 +85,6 @@ List of nvm npm pkgs items
 - **Type**: `list`
 - **Required**: No
 - **Default**: `[]`
-- **List Elements**: `str`
 
 
 
@@ -82,11 +92,10 @@ List of nvm npm pkgs items
 
 [*⇑ Back to ToC ⇑*](#toc)
 
-Username for authentication (default: '{{ ansible_user }}')
+Username for authentication
 
-- **Type**: `str`
+- **Type**: `raw`
 - **Required**: No
-- **Default**: `"{{ ansible_user }}"`
 
 
 
@@ -106,11 +115,10 @@ Version specification (default: '0.40.4')
 
 [*⇑ Back to ToC ⇑*](#toc)
 
-File or directory path (default: '~{{ nvm_user }}')
+File or directory path
 
 - **Type**: `str`
 - **Required**: No
-- **Default**: `"~{{ nvm_user }}"`
 
 
 
