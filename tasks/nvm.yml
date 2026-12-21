@@ -23,8 +23,10 @@
     dest: "{{ nvm_dest }}/install.sh"
     url: "https://raw.githubusercontent.com/nvm-sh/nvm/v{{ nvm_version }}/install.sh"
     mode: "0755"
+    headers: "{{ nvm_github_auth_headers }}"
   become: true
   become_user: "{{ nvm_user }}"
+  no_log: "{{ nvm_github_token | length > 0 }}"
 
 - name: Run nvm install script
   ansible.builtin.shell: "bash {{ nvm_dest }}/install.sh"
@@ -33,8 +35,8 @@
     creates: "{{ nvm_dest }}/nvm.sh"
   become: true
   become_user: "{{ nvm_user }}"
-  environment:
-    NVM_DIR: "{{ nvm_dest }}"
+  environment: "{{ {'NVM_DIR': nvm_dest} | combine(nvm_github_git_env) }}"
+  no_log: "{{ nvm_github_token | length > 0 }}"
 
 - name: Fix permissions after download
   ansible.builtin.include_tasks: permission.yml

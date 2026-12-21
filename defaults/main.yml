@@ -50,3 +50,12 @@ nvm_version: "0.40.4"
 # - Required: No
 # - Default: 24.16.0
 nvm_node_version: "24.16.0"
+
+# GitHub token used for downloads from GitHub (install script and git clone of
+# nvm) to avoid anonymous rate limits. Defaults to the GITHUB_TOKEN environment
+# variable on the controller. Leave empty for anonymous access.
+#
+# - Type: str
+# - Required: No
+# - Default: {{ lookup('ansible.builtin.env', 'GITHUB_TOKEN') }}
+nvm_github_token: "{{ lookup('ansible.builtin.env', 'GITHUB_TOKEN') }}"

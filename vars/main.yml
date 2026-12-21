@@ -1,1 +1,13 @@
 ---
+
+# Authenticated GitHub access (empty when no token is set)
+nvm_github_auth_headers: >-
+  {{ {'Authorization': 'token ' ~ nvm_github_token} if nvm_github_token | length > 0 else {} }}
+
+# Makes git send the token when cloning from github.com (git >= 2.31)
+nvm_github_git_env: >-
+  {{ {
+    'GIT_CONFIG_COUNT': '1',
+    'GIT_CONFIG_KEY_0': 'http.https://github.com/.extraheader',
+    'GIT_CONFIG_VALUE_0': 'Authorization: Basic ' ~ (('x-access-token:' ~ nvm_github_token) | b64encode)
+  } if nvm_github_token | length > 0 else {} }}
