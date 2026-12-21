@@ -1,4 +1,21 @@
 
+## [1.3.0](https://github.com/m13tLabs/ansible-nvm-role/compare/v1.2.0...v1.3.0) (2026-12-21)
+
+### Documentation
+
+* Auto-Generate README ([a29a89e](https://github.com/m13tLabs/ansible-nvm-role/commit/a29a89e293ad799dc952ba6a28ae0f0525dd2986))
+
+
+
+### Features
+
+* Respect github token for rate-limiting ([95c0533](https://github.com/m13tLabs/ansible-nvm-role/commit/95c0533c0cf55903f4dd662f3deecb8d1292dc36))
+
+* Persist state if nothing changed ([8bbb9fb](https://github.com/m13tLabs/ansible-nvm-role/commit/8bbb9fbbec9f0aaa7c908e37164a6ee7a856499a))
+
+
+
+
 ## [1.2.0](https://github.com/m13tLabs/ansible-nvm-role/compare/v1.1.1...v1.2.0) (2026-11-25)
 
 ### Bug Fixes
